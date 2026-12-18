@@ -1,4 +1,4 @@
-# Slot Machine · Web build 0.6
+# Slot Machine · Web build 0.7
 
 Created by Christos A. Kazantzoglou · CK My Apps
 
@@ -8,7 +8,7 @@ Open dist/index.html locally or serve the dist directory as a static website. Fo
 
 ## Launch and appearance
 
-The game displays the supplied casino photo using a CSS blur and a translucent violet overlay. Both modes use SPIN or Enter in the bet field. The red 3 icon is used in the manifest and the Apple touch icon link.
+The game displays the supplied casino photo using a CSS blur and a translucent violet overlay. Both modes use SPIN or Enter in the bet field. The masked outlaw appears on the home screen icon, browser tab and donation dialog. The red 3 remains the JACKPOT symbol.
 
 A fresh browser visit or standalone launch opens the optional PayPal prompt before the main menu becomes visible. SKIP and Escape go to the menu. The donation link opens separately. NEW GAME goes directly to Classic and Vintage. Returning to the menu, loading a save, resuming an active window, reloading the page and navigating through browser history all bypass the prompt. No payment is made inside the app. Donations remain available in Settings.
 
