@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <title>Slot Machine — 3</title>
+  <rect width="512" height="512" fill="#241431"/>
+  <rect x="30" y="30" width="452" height="452" rx="65" stroke="#cd9cff" stroke-width="10" fill="#48245e"/>
+  <defs>
+    <path id="three" d="M139 179C145 129 189 102 254 102C325 102 366 134 366 182C366 213 349 236 317 246C355 254 377 279 377 316C377 371 329 404 253 404C179 404 135 373 129 318L199 311C203 336 222 349 253 349C284 349 304 336 304 313C304 289 284 278 250 278H211V221H249C279 221 295 210 295 190C295 170 280 158 253 158C226 158 211 169 207 190Z"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#three" y="15" stroke="#bf5b20" stroke-width="50" fill="#bf5b20"/>
+    <use xlink:href="#three" stroke="#ffbb4e" stroke-width="50" fill="#ffbb4e"/>
+    <use xlink:href="#three" stroke="#fff0bb" stroke-width="20" fill="#fff0bb"/>
+    <use xlink:href="#three" fill="#da2950"/>
+    <path fill="#ff6870" d="M156 166C168 129 207 115 254 115C278 115 299 119 315 128C251 119 200 134 177 169ZM226 232H256Q285 232 301 213Q296 247 256 247H226ZM146 329L166 327Q176 364 223 382Q162 375 146 329Z"/>
+  </g>
+</svg>
