@@ -191,10 +191,9 @@ function launchSupport(){
     $('app').hidden=false;
     $('copyright').hidden=false;
   };
-  const installed=window.navigator.standalone===true || matchMedia('(display-mode: standalone)').matches;
   const navigation=window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
   const modal=$('support');
-  if(!installed || navigation==='reload' || navigation==='back_forward' || typeof modal.showModal!=='function'){
+  if(navigation==='reload' || navigation==='back_forward' || typeof modal.showModal!=='function'){
     enterMenu();
     return;
   }

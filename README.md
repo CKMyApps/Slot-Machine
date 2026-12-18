@@ -1,16 +1,16 @@
-# Slot Machine · Web build 0.5
+# Slot Machine · Web build 0.6
 
 Created by Christos A. Kazantzoglou · CK My Apps
 
 ## Run
 
-Open dist/index.html locally or serve the dist directory as a static website. To use GitHub Pages, copy the contents of dist into the publication root. The relative paths also work in a subfolder. Use HTTPS and Safari’s Add to Home Screen feature for standalone use on iPad. The app needs no build step, backend or network API. External links in Settings require internet access.
+Open dist/index.html locally or serve the dist directory as a static website. For GitHub Pages, keep index.html and the dist directory together at the publication root. The relative paths also work in a subfolder. Use HTTPS and Safari’s Add to Home Screen feature for standalone use on iPad. The app needs no build step, backend or network API. External links in Settings require internet access.
 
 ## Launch and appearance
 
 The game displays the supplied casino photo using a CSS blur and a translucent violet overlay. Both modes use SPIN or Enter in the bet field. The red 3 icon is used in the manifest and the Apple touch icon link.
 
-A new standalone launch opens the optional PayPal prompt before the main menu becomes visible. SKIP and Escape go to the menu. The donation link opens separately. NEW GAME goes directly to Classic and Vintage. Normal browser visits, resuming an active window, and detected reloads or history navigation bypass the prompt. No payment is made inside the app. Donations remain available in Settings.
+A fresh browser visit or standalone launch opens the optional PayPal prompt before the main menu becomes visible. SKIP and Escape go to the menu. The donation link opens separately. NEW GAME goes directly to Classic and Vintage. Returning to the menu, loading a save, resuming an active window, reloading the page and navigating through browser history all bypass the prompt. No payment is made inside the app. Donations remain available in Settings.
 
 ## Play
 
@@ -20,7 +20,7 @@ The two modes share a single save under ckmyapps.slotmachine.v1.save. A new game
 
 ## Verification
 
-Run node test.cjs from this directory with Node 22 or later. Tests enumerate all 1,000 ordered outcomes per mode and cover bet limits, parsing and saved-state validation.
+Run node test.cjs from this directory with Node 22 or later. Tests enumerate all 1,000 ordered outcomes per mode and cover bet limits, parsing and saved-state validation. Startup tests check the donation prompt in browsers and standalone mode.
 
 ## Notes
 

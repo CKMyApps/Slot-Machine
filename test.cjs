@@ -44,7 +44,7 @@ console.log('PASS — limits, zero balance, parsing, save validation and draw ra
   assert.ok(start>0&&menu);
   const launch=code.slice(start);
   for(const platform of ['browser','ios','installed']){
-    for(const type of ['navigate','navigate','reload','back_forward']){
+    for(const type of ['navigate',undefined,'reload','back_forward']){
       for(const action of ['skip','support-paypal','escape']){
         const events=[];
         const elements={
@@ -58,8 +58,9 @@ console.log('PASS — limits, zero balance, parsing, save validation and draw ra
           $:id=>elements[id],tick(){},show:id=>events.push(id)};
         vm.runInNewContext(menu+'\n'+launch,env);
         const expected=[];
-        if(type==='navigate'&&platform!=='browser'){
+        if(type==='navigate'||type===undefined){
           expected.push('support');
+          vm.runInNewContext('launchSupport()',env);
           assert.deepEqual(events,expected);
           assert.ok(elements.app.hidden&&elements.copyright.hidden);
           assert.equal(elements['support-paypal'].href,elements.paypal.href);
@@ -73,5 +74,5 @@ console.log('PASS — limits, zero balance, parsing, save validation and draw ra
       }
     }
   }
-  console.log('PASS — 36 startup sequences including repeated NEW GAME, Skip, donation, Escape, reload and history');
+  console.log('PASS — 36 browser and standalone startup sequences including repeated NEW GAME, Skip, donation, Escape, reload and history');
 }
