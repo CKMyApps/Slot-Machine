@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg?v=07">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=07">
 <link rel="manifest" href="manifest.webmanifest?v=07">
-<link rel="stylesheet" href="style.css?v=05">
+<link rel="stylesheet" href="style.css?v=08">
 <link rel="preload" href="symbols-3.webp" as="image">
 </head>
 <body>
@@ -51,7 +51,7 @@
 <div id="result"></div>
 </div>
 </div>
-<div id="message" role="status"></div>
+<div id="message" role="status" aria-atomic="true"></div>
 <div class="stake">
 <button id="less" aria-label="Decrease bet">−</button>
 <label for="bet">BET €<input id="bet" type="text" inputmode="decimal" enterkeyhint="go" maxlength="9" autocomplete="off" value="10"></label>
@@ -102,5 +102,6 @@
 </dialog>
 <dialog id="dialog" aria-labelledby="question"><form method="dialog"><h2 id="question"></h2><p id="detail"></p><div class="pair"><button value="no" autofocus>NO</button><button value="yes">YES</button></div></form></dialog>
 <script src="engine.js"></script>
-<script src="game.js?v=06"></script>
+<script src="banter.js?v=08"></script>
+<script src="game.js?v=08"></script>
 </body></html>

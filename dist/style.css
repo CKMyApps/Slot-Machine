@@ -75,3 +75,9 @@ body:is([data-view="settings"],[data-view="help"]) .backdrop::after{background:l
   body:is([data-view="settings"],[data-view="help"]) .backdrop::after{background:#170b24e0}
 }
 #message{color:#ebd4ff;text-shadow:0 1px 3px #09000d,0 0 10px #11031f;background:radial-gradient(ellipse,#19092999,transparent 75%)}
+
+/* Reserve space for the result and the outlaw's reply between spins. */
+#game #message{min-height:54px;line-height:1.35;gap:4px;grid-template-columns:minmax(0,1fr);text-wrap:balance}
+#message .banter{font-size:clamp(13px,3.7vw,16px);color:#ffdc89;text-shadow:0 1px 4px #10051f}
+#game[data-mode=classic] .banter{color:#97ffac}
+@media(max-width:400px){#game #message{min-height:66px;font-size:14px}}

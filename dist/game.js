@@ -4,6 +4,7 @@ const key='ckmyapps.slotmachine.v1.', warning='Virtual euros only. No real money
 const read=k=>{try{return localStorage.getItem(key+k)}catch{return null}};
 const write=(k,v)=>{try{localStorage.setItem(key+k,v);return true}catch{return false}};
 let state, busy=false, audio, sound=read('audio')!=='off', session, page='home', current=0;
+const banter=createBanter();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const columns=Array.from($('reels').children);
 const money=n=>'€'+decimal(n);
@@ -33,7 +34,6 @@ function show(id){
   page=id;document.body.dataset.view=id;
   document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!==id);
   $('load').disabled=!saved();
-  if(id==='home')$('note').textContent=warning;
   window.scrollTo(0,0);
 }
 function ask(title,body,yes){
@@ -85,8 +85,8 @@ function begin(s){
   $('message').textContent=s.balance?'Ready to spin.':E.error(0,0);
 }
 $('menu').onclick=()=>{
-  tick();ask('READY TO QUIT?','Return to the menu? You can resume with LOAD GAME.',()=>{
-    show('home');$('note').textContent='SO LONG, CHICKEN!';tick(260);tick(174,.22,.14);
+  tick();ask(banter.exit(),'Return to the menu? You can resume with LOAD GAME.',()=>{
+    show('home');tick(260);tick(174,.22,.14);
   });
 };
 $('save').onclick=()=>{$('message').textContent=persist()?'Game saved on this device.':'Saved for this tab only.';tick(550)};
@@ -168,7 +168,12 @@ async function spin(){
     settle();
     let msg=state.win?(E.factor(state.reels)===20?'JACKPOT! ':'')+'You won '+money(state.win)+'.':'You lost '+money(bet)+'.';
     if(!state.balance)msg+=' Game over.';
-    $('message').textContent=tease+msg;
+    const outcome=document.createElement('span');
+    outcome.textContent=tease+msg;
+    const line=document.createElement('strong');
+    line.className='banter';
+    line.textContent=banter.result(state);
+    $('message').replaceChildren(outcome,line);
     if(state.win)[523,659,784,1046].forEach((f,i)=>tick(f,.3,i*.11));
   }
 }

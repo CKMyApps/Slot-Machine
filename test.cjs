@@ -76,3 +76,27 @@ console.log('PASS — limits, zero balance, parsing, save validation and draw ra
   }
   console.log('PASS — 36 browser and standalone startup sequences including repeated NEW GAME, Skip, donation, Escape, reload and history');
 }
+
+const createBanter=require('./dist/banter.js');
+for (const random of [()=>0,()=>0.99999,Math.random]) {
+ const banter=createBanter(random);
+ for (const mode of ['classic','vintage']) {
+  for(const [kind,n] of [['loss',4],['win',3],['broke',3],['exit',3]]) {
+   const state={mode,balance:kind==='broke'?0:100,win:kind==='win'?10:0};
+   let last;
+   for(let round=0;round<5;round++){
+    const seen=new Set();
+    for(let i=0;i<n;i++){
+     const line=kind==='exit'?banter.exit():banter.result(state);
+     assert.ok(line && line!==last && !seen.has(line));
+     last=line;seen.add(line);
+    }
+    if(kind==='exit')assert.ok(seen.has('SO LONG, CHICKEN!'));
+    if(kind==='win')assert.ok(seen.has('YOU LUCKY BASTARD!'));
+    if(kind==='loss')assert.ok(seen.has('EVEN MY HORSE PLAYS BETTER!'));
+    if(kind==='broke')assert.ok(seen.has('GO GET A JOB!'));
+   }
+  }
+ }
+}
+console.log('PASS — same four dialogue groups in Classic and Vintage, no immediate repeats');

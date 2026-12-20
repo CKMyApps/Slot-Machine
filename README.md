@@ -1,4 +1,4 @@
-# Slot Machine · Web build 0.7
+# Slot Machine · Web build 0.8
 
 Created by Christos A. Kazantzoglou · CK My Apps
 
@@ -13,6 +13,8 @@ The game displays the supplied casino photo using a CSS blur and a translucent v
 A fresh browser visit or standalone launch opens the optional PayPal prompt before the main menu becomes visible. SKIP and Escape go to the menu. The donation link opens separately. NEW GAME goes directly to Classic and Vintage. Returning to the menu, loading a save, resuming an active window, reloading the page and navigating through browser history all bypass the prompt. No payment is made inside the app. Donations remain available in Settings.
 
 ## Play
+
+In Classic and Vintage, the outlaw comments on each result under the reels or terminal. Each group of remarks rotates randomly without immediate repeats. Exit remarks appear in the confirmation dialog while the game is still open. The home menu always shows the virtual funds notice.
 
 Choose NEW GAME and Classic or Vintage. Enter an amount between €0.01 and the lesser of €200 or your available virtual balance. Each reel draws independently from ten symbols. The illustrated red 3 represents JACKPOT. A matching pair adds 2 bets, a regular triple adds 5, three BARs add 10 and three JACKPOTs add 20. These are net amounts. A miss subtracts one bet. A session starts with €100 and ends at zero or when you leave. There is no real currency or prize. The donation link is optional and independent of the game.
 
